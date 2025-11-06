@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La 14 - El Sueño del Ascenso</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+   <header class="cabecera">
+    <img src="img/Sujeto.png" alt="Logo La 14 izquierda" class="logo-equipo izquierda">
+    <h1>LA 14</h1>
+    <img src="img/Sujeto.png" alt="Logo La 14 derecha" class="logo-equipo derecha">
+    <p class="lema">El Calafate. El Grupo de Amigos que Sueña con Jugar en Primera.</p>
+</header>
+
+
+    <main class="contenedor-principal">
+        
+        <section class="seccion-equipo">
+            <h2>Nuestra Historia y Objetivos</h2>
+            <p>
+                Somos "La 14", un equipo nacido en El Calafate. Desde la Patagonia, formado por un grupo de amigos, nuestro objetivo es: Entrenar, disfrutar el fútbol con amigos y lograr el ascenso el próximo año(2026). ¡Llevamos con orgullo el azul y el blanco!💙🤍
+            </p>
+            <a href="plantel.html" class="boton-plantel">Conocer al Plantel</a>
+        </section>
+
+<!-- SECCIÓN DE SPONSORS -->
+<section class="seccion-sponsors">
+    <h2>Nuestros Sponsors</h2>
+    <p class="texto-sponsors">
+        Estos son los sponsors que acompañan nuestro sueño 💙⚽
+    </p>
+
+    <div class="galeria-sponsors">
+    <a href="https://www.google.com/maps/place/Click/@-50.3453759,-72.2715362,17z/data=!3m1!4b1!4m6!3m5!1s0xbdbb0d656715b559:0x82914951fa36b249!8m2!3d-50.3453759!4d-72.2715362!16s%2Fg%2F11h0by9k14?entry=ttu&g_ep=EgoyMDI1MTAyMC4wIKXMDSoASAFQAw%3D%3D" target="_blank">
+        <img src="img/sponsor1.png" alt="Sponsor 1" class="logo-sponsor">
+    </a>
+    <a href="https://viajarenpatagonia.com.ar" target="_blank">
+        <img src="img/sponsor2.png" alt="Sponsor 2" class="logo-sponsor">
+    </a>
+    <a href="https://www.google.com/maps/place/ALTO+RENT+A+CAR+-+Calafate+%2F+Aeropuerto/@-50.340307,-72.253733,16z/data=!4m6!3m5!1s0xbdbb0d0030681907:0xfbef3dbacf06d9d5!8m2!3d-50.3398973!4d-72.2543337!16s%2Fg%2F11lw7p8hsh?hl=es-419&entry=ttu&g_ep=EgoyMDI1MTAyMC4wIKXMDSoASAFQAw%3D%3D" target="_blank">
+        <img src="img/sponsor3.png" alt="Sponsor 3" class="logo-sponsor">
+    </a>
+    <a href="https://www.purapatagonia.com.ar" target="_blank">
+        <img src="img/sponsor4.png" alt="Sponsor 4" class="logo-sponsor">
+    </a>
+    <a href="https://linkr.bio/buenoscruces" target="_blank">
+        <img src="img/sponsor5.png" alt="Sponsor 5" class="logo-sponsor">
+    </a>
+    <a href="https://southernspiritfte.com.ar" target="_blank">
+        <img src="img/sponsor6.png" alt="Sponsor 6" class="logo-sponsor">
+    </a>
+    <a href="https://www.google.com/maps/place/Isabel+Cocina+al+Disco/@-50.3373176,-72.2588616,17z/data=!3m1!4b1!4m6!3m5!1s0xbdbb0cbc1d029501:0xec45c4d3e60fd2fa!8m2!3d-50.3373176!4d-72.2588616!16s%2Fg%2F11byvfbx2k?entry=ttu&g_ep=EgoyMDI1MTAyMi4wIKXMDSoASAFQAw%3D%3D" target="_blank">
+        <img src="img/sponsor7.png" alt="Sponsor 7" class="logo-sponsor">
+    </a>
+    <a href="https://www.google.com/maps/place/La+Piecita+-+Pizza+Porteña/@-50.3401798,-72.273748,17z/data=!3m1!4b1!4m6!3m5!1s0xbdbb0d8f83fd7213:0x2645028d7eef1266!8m2!3d-50.3401798!4d-72.273748!16s%2Fg%2F11x1_qg7l7?entry=ttu&g_ep=EgoyMDI1MTAyMi4wIKXMDSoASAFQAw%3D%3D" target="_blank">
+        <img src="img/sponsor8.png" alt="Sponsor 8" class="logo-sponsor">
+    </a>
+</div>
+
+</section>
+
+
+    </main>
+
+    <footer class="pie-pagina">
+        <p>#VamosLa14 | El Sueño Comienza en El Calafate</p>
+    </footer>
+
+<script>
+  // Efecto al cargar
+  window.addEventListener("load", () => {
+    document.body.classList.add("loaded");
+  });
+
+  // Efecto al salir (cuando clickeas un link interno)
+  document.querySelectorAll('a[href$=".html"]').forEach(link => {
+    link.addEventListener("click", e => {
+      e.preventDefault();
+      const destino = e.target.closest("a").href;
+      document.body.style.opacity = "0";
+      document.body.style.transform = "scale(1.03)";
+      setTimeout(() => { window.location.href = destino; }, 500);
+    });
+  });
+</script>
+
+</body>
+</html>
