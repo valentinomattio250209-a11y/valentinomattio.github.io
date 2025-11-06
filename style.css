@@ -1,0 +1,343 @@
+/* ==================================== */
+/* 1. CONFIGURACIÓN GLOBAL Y COLORES */
+/* ==================================== */
+
+/* Variables de Color (Fácil de cambiar después) */
+:root {
+    --color-principal: #004d99;     /* Azul oscuro, casi marino */
+    --color-secundario: #ffffff;    /* Blanco */
+    --color-acento: #8bcbff;        /* Amarillo (opcional para detalles) */
+    --color-fondo: #f0f4f8;         /* Gris muy claro */
+}
+
+* {
+    box-sizing: border-box; /* Asegura que padding y border no aumenten el tamaño total */
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--color-fondo);
+    color: #333;
+    line-height: 1.6;
+}
+
+/* ==================================== */
+/* 2. CABECERA (HEADER) */
+/* ==================================== */
+
+.logo-equipo {
+    width: 70px;
+    height: auto;
+    position: absolute;
+    top: 40px;
+}
+
+.logo-equipo.izquierda {
+    left: 30px;
+}
+
+.logo-equipo.derecha {
+    right: 30px;
+}
+
+/* Ajuste del título para que no se solape con los logos */
+.cabecera h1 {
+    margin: 0 auto;
+    display: inline-block;
+}
+
+.cabecera {
+    position: relative;
+    text-align: center;
+    background-color: var(--color-principal);
+    color: var(--color-secundario);
+    padding: 40px 0;
+}
+
+.cabecera {
+    background-color: var(--color-principal);
+    color: var(--color-secundario);
+    padding: 40px 20px;
+    text-align: center;
+    border-bottom: 5px solid var(--color-acento); /* Detalle de color */
+}
+
+.cabecera h1 {
+    font-size: 3.5em;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.lema {
+    font-size: 1.1em;
+    opacity: 0.8;
+}
+
+/* ==================================== */
+/* 3. CONTENIDO PRINCIPAL */
+/* ==================================== */
+
+.contenedor-principal {
+    max-width: 1200px;
+    margin: 30px auto; /* Centra el contenido principal */
+    padding: 0 20px;
+}
+
+.seccion-equipo {
+    background-color: var(--color-secundario);
+    padding: 30px;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.seccion-equipo h2 {
+    color: var(--color-principal);
+    margin-bottom: 15px;
+}
+
+/* ==================================== */
+/* 4. GALERÍA DE JUGADORES (USANDO FLEXBOX) */
+/* ==================================== */
+
+.seccion-jugadores h2 {
+    text-align: center;
+    color: var(--color-principal);
+    margin-bottom: 30px;
+}
+
+.galeria-jugadores {
+    display: flex; /* Activa Flexbox para el contenedor */
+    flex-wrap: wrap; /* Permite que las tarjetas salten a la siguiente línea en pantallas pequeñas */
+    gap: 20px; /* Espacio entre las tarjetas */
+    justify-content: center; /* Centra las tarjetas si no llenan la línea */
+}
+
+.tarjeta-jugador {
+    /* Define el tamaño de cada tarjeta. 300px es un buen tamaño inicial. */
+    width: 300px; 
+    /* Esta línea asegura que caben 3 en 1200px y 100% en móvil */
+    flex: 0 0 calc(33.33% - 20px); 
+    max-width: 350px; 
+    
+    background-color: var(--color-secundario);
+    border: 2px solid var(--color-principal);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s;
+}
+
+.tarjeta-jugador:hover {
+    transform: translateY(-5px); /* Efecto al pasar el mouse */
+}
+
+.foto-jugador {
+    width: 100%; /* La imagen ocupa todo el ancho de la tarjeta */
+    height: 450px; /* Altura fija para que todas las imágenes se vean uniformes */
+    object-fit: cover; /* Recorta la imagen para que quepa sin distorsionarse */
+    border-radius: 10px;
+    margin-bottom: 15px;
+    border: 3px solid var(--color-acento);
+}
+
+.tarjeta-jugador h3 {
+    color: var(--color-principal);
+    margin-bottom: 5px;
+}
+
+.posicion {
+    color: #666;
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+.frase-personal {
+    border-top: 1px solid #ddd;
+    padding-top: 10px;
+    font-size: 0.9em;
+    color: #444;
+}
+
+/* ==================================== */
+/* 5. PIE DE PÁGINA (FOOTER) */
+/* ==================================== */
+
+.pie-pagina {
+    background-color: var(--color-principal);
+    color: var(--color-secundario);
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+/* ==================================== */
+/* 6. RESPONSIVE (Ajuste para móviles) */
+/* ==================================== */
+
+@media (max-width: 768px) {
+    .logo-equipo {
+        width: 50px;
+        top: 20px;
+    }
+    /* En pantallas más pequeñas, las tarjetas se apilan */
+    .tarjeta-jugador {
+        /* Permite que las tarjetas ocupen el 90% del ancho de la pantalla */
+        flex: 0 0 90%; 
+        max-width: 90%;
+    }
+
+    .cabecera h1 {
+        font-size: 2.5em;
+    }
+}
+/* BOTÓN PARA VER EL PLANTEL */
+.boton-plantel {
+    
+    display: inline-block;
+    background-color: var(--color-acento);
+    color: var(--color-principal);
+    font-weight: bold;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+}
+
+.boton-plantel:hover {
+    background-color: #ffdd33;
+    transform: scale(1.05);
+}
+
+.foto-equipo {
+    display: block;
+    margin: 30px auto;
+    max-width: 50%;          /* ajusta el ancho como quieras */
+    height: auto;            
+    border-radius: 40px;     
+    border: 3px solid var(--color-acento); /* borde igual que en las tarjetas */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+
+.boton-volver {
+    display: block;
+    width: fit-content;
+    margin: 40px auto;
+    background-color: var(--color-principal);
+    color: var(--color-secundario);
+    font-weight: bold;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.boton-volver:hover {
+    background-color: #0066cc;
+    transform: scale(1.05);
+}
+
+/* ==================================== */
+/* 7. SECCIÓN DE SPONSORS */
+/* ==================================== */
+
+.seccion-sponsors {
+    background-color: var(--color-secundario);
+    padding: 30px;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.seccion-sponsors h2 {
+    color: var(--color-principal);
+    margin-bottom: 20px;
+}
+
+.texto-sponsors {
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.galeria-sponsors {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; /* Centra todos los sponsors */
+    align-items: center;     /* Alinea verticalmente */
+    gap: 30px;               /* Espaciado entre ellos */
+}
+
+.logo-sponsor {
+    width: 150px;            /* Tamaño uniforme */
+    height: 100px;           /* Altura fija para igualar */
+    object-fit: contain;     /* Mantiene proporción sin recortar */
+    transition: transform 0.3s ease;
+    display: block;
+}
+
+.logo-sponsor:hover {
+    transform: scale(1.05);
+}
+
+/* Estilo general del enlace */
+.link-jugador {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Efecto al pasar el mouse */
+.link-jugador:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Nombre del jugador: azul, negro y azul sólido */
+.link-jugador h3 {
+  text-decoration: underline;
+  font-weight: 700;
+  background: linear-gradient(
+    to right,
+    #0033cc 0%,   /* azul */
+    #0033cc 33.3%, 
+    #00c8ff 33.3%, /* celeste */
+    #00c8ff 66.6%, 
+    #0033cc 66.6%, /* azul */
+    #0033cc 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Posición y frase sin subrayado */
+.link-jugador p {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ==================================== */
+/* 8. TRANSICIÓN ENTRE PÁGINAS */
+/* ==================================== */
+
+/* Estado inicial (al entrar) */
+body {
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+/* Estado final (cuando termina de cargar) */
+body.loaded {
+  opacity: 1;
+  transform: scale(1);
+}
